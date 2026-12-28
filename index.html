@@ -1,13 +1,13 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Bounty Desk · 제보 관리</title>
+<title>Bounty Desk v1.0 · 제보 관리</title>
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192b42;font:15px/1.55 system-ui,sans-serif}header{background:#132943;color:white}nav,main{max-width:1200px;margin:auto;padding:18px 4%}nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}b{font-size:21px;margin-right:auto}b span{color:#62dfc1}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #d6dee8;border-radius:9px;background:white;padding:10px 12px}button{cursor:pointer;font-weight:600;font-size:14px;color:#244462}button:hover{border-color:#178878}button:disabled{opacity:.45;cursor:default}.primary{background:#09685d;color:white;border-color:transparent}nav button{background:#203c59;color:white;border-color:#40607c}h1{font-size:27px;margin:12px 0 3px}p,small{color:#54677f;margin:4px 0 16px}section,aside{background:white;border:1px solid #e0e7f0;border-radius:16px;padding:22px;margin-bottom:16px}h2{font-size:18px;margin:0 0 14px}em{font:700 13px monospace;color:#087461;margin-right:9px}label{display:block;font-weight:600;font-size:14px;margin:12px 0 0}input:not([type=checkbox]),textarea,select{display:block;width:100%;margin-top:5px;font-weight:400}textarea{resize:vertical;min-height:85px}input:focus,textarea:focus{outline:2px solid #219784}article,.pair{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}aside{position:sticky;top:12px}progress{width:100%;accent-color:#09836e}pre{font:14px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fb;padding:15px;border-radius:10px;max-height:43vh;overflow:auto}#notice{color:#91460d;font-size:14px}#status{color:#09685d;font-size:14px}input[type=checkbox]{accent-color:#087461}#lang{width:auto;margin:0 0 0 auto}small{display:block;margin-top:10px} @media(max-width:800px){article,.pair{display:block}aside{position:static}section,aside{padding:16px}nav b{width:100%}nav button{font-size:12px;padding:8px}}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:12px 0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:8px;max-height:240px;overflow:auto}#cards button{text-align:left;white-space:pre-line;overflow-wrap:anywhere}button[aria-pressed=true]{background:#e6f8f4;border-color:#118273}#active{margin:12px 0 0;color:#087461}article>*{min-width:0}#status{overflow-wrap:anywhere} @media(max-width:650px){.filters{display:block}} canvas{width:100%;touch-action:none;cursor:crosshair}#proofs,#hashStatus,#pictureStatus{overflow-wrap:anywhere;font-size:14px;margin:10px 0}hr{border:0;border-top:1px solid #d6dee8;margin:20px 0}input[type=file]{max-width:100%}details{margin-top:14px}summary{cursor:pointer;color:#09685d}#history{font-size:14px;max-height:230px;overflow:auto}#match{overflow-wrap:anywhere}select{min-width:0}</style>
-<header><nav><b><span>◈</span> Bounty Desk · v0.4</b><button id="fresh">새 제보</button><button id="demo">예시 보기</button><button id="openFile">불러오기</button><input type="file" hidden id="file" accept=".json"><button id="save">전체 저장 ↓</button></nav></header>
-<main><h1>버그바운티 제보 작성</h1><p>오프라인 작업 공간 · 자동 저장되지 않습니다. 창을 닫기 전에 JSON으로 저장하세요.</p>
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:12px 0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:8px;max-height:240px;overflow:auto}#cards button{text-align:left;white-space:pre-line;overflow-wrap:anywhere}button[aria-pressed=true]{background:#e6f8f4;border-color:#118273}#active{margin:12px 0 0;color:#087461}article>*{min-width:0}#status{overflow-wrap:anywhere} @media(max-width:650px){.filters{display:block}} canvas{width:100%;touch-action:none;cursor:crosshair}#proofs,#hashStatus,#pictureStatus{overflow-wrap:anywhere;font-size:14px;margin:10px 0}hr{border:0;border-top:1px solid #d6dee8;margin:20px 0}input[type=file]{max-width:100%}details{margin-top:14px}summary{cursor:pointer;color:#09685d}#history{font-size:14px;max-height:230px;overflow:auto}#match{overflow-wrap:anywhere}select{min-width:0}#metrics{font-size:17px}#history,#active,section{overflow-wrap:anywhere}button:focus-visible,select:focus-visible{outline:3px solid #21ac99}#cards button[aria-pressed=true]{border-left:5px solid #118273}#cards button{line-height:1.65}#status:not(:empty){padding:12px;background:#fff;margin-bottom:14px}#pictureStatus{color:#91460d} @media(max-width:480px){b{font-size:18px}main{padding:12px}nav{gap:6px}#metrics{font-size:15px}} </style>
+<header><nav><b><span>◈</span> Bounty Desk · v1.0</b><button id="fresh">새 제보</button><button id="demo">예시 보기</button><button id="openFile">불러오기</button><input type="file" hidden id="file" accept=".json"><button id="save">전체 저장 ↓</button></nav></header>
+<main><h1>제보 대시보드</h1><p>자동 저장되지 않습니다. 창을 닫기 전에 전체 저장으로 JSON을 내려받으세요.</p>
 <div id="status" role="status"></div>
-<section><div class="row"><b id="metrics"></b><button id="remove">현재 제보 삭제</button></div>
+<section><div class="row"><b id="metrics" aria-live="polite"></b><button id="remove">현재 제보 삭제</button></div>
 <div class="filters"><input id="search" placeholder="프로그램 · 제목 · 자산 · 접수 번호 검색" aria-label="검색"><select id="project" aria-label="프로그램 선택"></select><select id="filter" aria-label="상태 선택"></select></div>
 <div id="cards"></div><small id="active"></small></section><article><div><section><h2>중복 및 수정 이력</h2><p id="match"></p><label>중복으로 연결할 원본<select id="parent"></select></label><details><summary id="logTitle">변경 내역</summary><ol id="history"></ol></details></section><div id="editor"></div>
 <section><h2>증거 파일 관리</h2>
@@ -83,7 +83,9 @@ function render(){
 function edit(e){
  dirty=true;$('status').textContent=''
  if(['program','policy','date','asset','scope'].includes(e.target.id))$('allowed').checked=false
- $('review').checked=false;sync();dashboard();render()
+ $('review').checked=false;sync()
+ if(['program','title','asset','ticket','stage','next'].includes(e.target.id))dashboard()
+ render()
 }
 $('editor').oninput=edit;$('lang').onchange=edit;$('review').onchange=render
 function download(name,data){
@@ -117,7 +119,7 @@ function drawProofs(){
    input.value='';if(!f)return
    try{
     const hash=await digest(f)
-    if(current===owner)$('hashStatus').textContent=proof.alias+(hash===proof.hash&&f.size===proof.size?' · 일치':' · 불일치')
+    if(current===owner&&current.proofs.includes(proof))$('hashStatus').textContent=proof.alias+(hash===proof.hash&&f.size===proof.size?' · 일치':' · 불일치')
    }catch{if(current===owner)$('hashStatus').textContent='파일 확인 실패 · 50MB 제한'}
   }
   remove.textContent='기록 삭제'
@@ -269,6 +271,7 @@ function show(c){
  dashboard();render()
 }
 function add(data){
+ if(cases.length>=1000){$('status').textContent='한 작업 공간에는 최대 1,000건까지 추가할 수 있습니다.';return}
  if(cases.length===1&&!current.proofs.length&&!current.history.length&&!cases.some(c=>c.parent===current.id)&&JSON.stringify(current.data)===JSON.stringify(blank()))cases=[]
  let c=make(data);cases.push(c);dirty=true
  for(const k of ['search','project','filter'])$(k).value=''
@@ -290,10 +293,14 @@ function pack(){
 function parse(raw){
  const root=JSON.parse(raw)
  const list=root.format==='bounty-1'?[{...make(),lang:root.lang,data:root.data}]:root.format==='desk-2'?root.cases:null
- if(!Array.isArray(list)||!list.length)throw Error()
+ if(!Array.isArray(list)||!list.length||list.length>1000)throw Error()
  const ids=new Set()
  return checkLinks(list.map(({id,lang,data,proofs,history,parent=""})=>{
   if(typeof id!=='string'||!/^[-a-f0-9]{36}$/.test(id)||ids.has(id)||!['ko','en'].includes(lang)||fields.some(([k])=>typeof data[k]!=='string')||!stages.includes(data.stage))throw Error()
+  for(const key of ['date','next']){
+   const d=data[key]
+   if(d&&(!/^\d{4}-\d{2}-\d{2}$/.test(d)||new Date(d).toISOString().slice(0,10)!==d))throw Error()
+  }
   ids.add(id)
   return {id,lang,data:clean(data),proofs:readProofs(proofs),parent,history:readLog(history)}
  }).sort((a,b)=>Number(b.id===root.active)-Number(a.id===root.active)))
@@ -314,7 +321,7 @@ $('file').onchange=async()=>{
   cases=loaded;dirty=false
   for(const k of ['search','project','filter'])$(k).value=''
   show(cases[0])
- }catch{$('status').textContent='불러오기 실패 · JSON 형식 또는 10MB 제한을 확인하세요.'}
+ }catch{$('status').textContent='불러오기 실패 · JSON 형식, 1,000건 또는 10MB 제한을 확인하세요.'}
 }
 options('filter','모든 상태',stages)
 for(const k of ['filter','project','search'])$(k).oninput=dashboard
