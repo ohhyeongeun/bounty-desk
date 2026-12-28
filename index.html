@@ -1,0 +1,109 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Bounty Desk · 제보 관리</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192b42;font:15px/1.55 system-ui,sans-serif}header{background:#132943;color:white}nav,main{max-width:1200px;margin:auto;padding:18px 4%}nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}b{font-size:21px;margin-right:auto}b span{color:#62dfc1}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #d6dee8;border-radius:9px;background:white;padding:10px 12px}button{cursor:pointer;font-weight:600;font-size:14px;color:#244462}button:hover{border-color:#178878}button:disabled{opacity:.45;cursor:default}.primary{background:#09685d;color:white;border-color:transparent}nav button{background:#203c59;color:white;border-color:#40607c}h1{font-size:27px;margin:12px 0 3px}p,small{color:#54677f;margin:4px 0 16px}section,aside{background:white;border:1px solid #e0e7f0;border-radius:16px;padding:22px;margin-bottom:16px}h2{font-size:18px;margin:0 0 14px}em{font:700 13px monospace;color:#087461;margin-right:9px}label{display:block;font-weight:600;font-size:14px;margin:12px 0 0}input:not([type=checkbox]),textarea,select{display:block;width:100%;margin-top:5px;font-weight:400}textarea{resize:vertical;min-height:85px}input:focus,textarea:focus{outline:2px solid #219784}article,.pair{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}aside{position:sticky;top:12px}progress{width:100%;accent-color:#09836e}pre{font:14px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fb;padding:15px;border-radius:10px;max-height:43vh;overflow:auto}#notice{color:#91460d;font-size:14px}#status{color:#09685d;font-size:14px}input[type=checkbox]{accent-color:#087461}#lang{width:auto;margin:0 0 0 auto}small{display:block;margin-top:10px} @media(max-width:800px){article,.pair{display:block}aside{position:static}section,aside{padding:16px}nav b{width:100%}nav button{font-size:12px;padding:8px}}
+</style>
+<header><nav><b><span>◈</span> Bounty Desk</b><button id="fresh">새 제보</button><button id="demo">예시 보기</button><button id="openFile">불러오기</button><input type="file" hidden id="file" accept=".json"><button id="save">작업 저장 ↓</button></nav></header>
+<main><h1>버그바운티 제보 작성</h1><p>오프라인 작업 공간 · 자동 저장되지 않습니다. 창을 닫기 전에 JSON으로 저장하세요.</p>
+<div id="status" role="status"></div>
+<article><div id="editor"></div>
+<aside><div class="row"><b>제출 전 검토</b><select id="lang" aria-label="보고서 언어"><option value="ko">한국어</option><option value="en">English</option></select></div>
+<progress id="bar"></progress><div id="missing"></div>
+<div id="notice"></div><pre id="preview"></pre>
+<label><input type="checkbox" id="review"> 가림 결과와 개인정보, 첨부 자료를 직접 확인했습니다.</label>
+<p></p><button class="primary" id="export">보고서 다운로드 ↓</button>
+<small>Markdown 파일만 생성합니다. 영문 모드는 제목과 항목명에 적용됩니다. 자동 가림은 일부 패턴만 처리하므로 원본 비밀값은 입력하지 마세요.</small></aside></article></main>
+<script>
+const $=id=>document.getElementById(id)
+const groups=[
+['프로그램과 허용 범위',[
+['program','프로그램','Program','프로그램 이름'],['policy','정책 주소','Policy','https://…'],['date','정책 확인일','Policy checked','date'],['asset','대상 자산','Asset','정책에 명시된 서비스 또는 버전'],['scope','허용 범위와 제외 조건','Scope and exclusions','공식 정책에서 확인한 제한 사항',3]]],
+['관찰 기록',[
+['title','제보 제목','Title','관찰한 현상과 영향을 한 줄로'],['env','환경과 전제 조건','Environment and prerequisites','앱 버전, OS, 테스트 계정 역할'],['steps','재현 기록','Steps to reproduce','이미 확인한 절차를 한 줄에 하나씩',5],['expected','기대 결과','Expected result','정상 동작',2],['actual','실제 결과','Actual result','직접 관찰한 사실',3],['impact','영향과 한계','Impact and limits','확인된 영향과 추정 사항을 구분하세요',3],['evidence','증거 목록','Evidence','파일 별칭, 관찰 시각과 시간대, 확인 지점',3],['fix','개선 제안','Suggested remediation','선택',2]]],
+['후속 관리 · 보고서에서 제외',[
+['stage','진행 상태','','작성 중|제출 완료|추가 정보 요청|수정 확인 중|종료'],['ticket','접수 번호','','선택'],['next','다음 확인일','','date'],['notes','개인 메모','','회신 내역 및 다음 작업',3]]]]
+let fields=groups.flatMap(g=>g[1]),dirty=false
+for(const [i,[name,items]] of groups.entries()){
+ const section=document.createElement('section')
+ section.innerHTML='<h2><em>0'+(i+1)+'</em>'+name+'</h2>'
+ for(const [key,label,en,hint,rows] of items){
+ let l=document.createElement('label'),e=document.createElement(rows?'textarea':key==='stage'?'select':'input')
+ l.textContent=label+(en&&key!=='fix'?' *':'')
+ e.id=key
+ if(rows)e.rows=rows
+ if(key==='stage')hint.split('|').forEach(s=>e.add(new Option(s,s)))
+ else if(hint==='date')e.type='date'
+ else e.placeholder=hint
+ l.append(e);section.append(l)
+ }
+ if(!i)section.insertAdjacentHTML('beforeend','<label><input id="allowed" type="checkbox"> 대상과 활동이 정책상 허용됨을 직접 확인했습니다.</label>')
+ $('editor').append(section)
+}
+function mask(s){
+ return s.replace(/((?:authorization|(?:set-)?cookie|x-api-key)\s*:\s*)[^\r\n]+/gi,'$1[가림]')
+ .replace(/(["']?\b(?:[\w-]*token|api[_-]?key|password|secret|sessionid|signature|passwd)["']?\s*[:=]\s*)(?:"[^"\n]*"|'[^'\n]*'|[^\s&,;]+)/gi,'$1[가림]')
+ .replace(/\bBearer\s+[^\s]+/gi,'Bearer [가림]')
+ .replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi,'[이메일 가림]')
+ .replace(/\b010[- ]?\d{4}[- ]?\d{4}\b/g,'[전화번호 가림]')
+}
+function validPolicy(){try{let u=new URL($('policy').value);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}}
+function render(){
+ let en=$('lang').value==='en',missing=[],parts=[],changed=false
+ for(let [k,ko,eng] of fields){
+ if(!eng)continue
+ let raw=$(k).value.trim(),v=mask(raw)
+ if(v!==raw)changed=true
+ if(k!=='fix'&&(!raw||k==='policy'&&!validPolicy()))missing.push(k==='policy'?'정책 주소(HTTPS)':ko)
+ if(!raw)continue
+ if(k==='steps')v=v.split(/\n/).map(x=>x.trim()).filter(Boolean).map((x,i)=>(i+1)+'. '+x).join('\n')
+ if(k==='title')parts.unshift('# '+v)
+ else parts.push('## '+(en?eng:ko)+'\n\n'+v)
+ }
+ if(!$('allowed').checked)missing.push('허용 범위 확인')
+ if(!$('review').checked)missing.push('최종 검토')
+ let total=fields.filter(f=>f[2]&&f[0]!=='fix').length+2
+ $('bar').max=total;$('bar').value=total-missing.length
+ $('missing').textContent=missing.length?'남은 항목 '+missing.length+'개 · '+missing.slice(0,3).join(', ')+(missing.length>3?' …':''):'작성 항목 확인 완료'
+ $('preview').textContent=parts.join('\n\n')||'입력하면 보고서가 여기에 표시됩니다.'
+ $('notice').textContent=changed?'일부 민감정보를 가렸습니다. 누락된 값이 있는지 검토하세요.':''
+ $('export').disabled=!!missing.length
+}
+function edit(e){
+ dirty=true;$('status').textContent=''
+ if(['program','policy','date','asset','scope'].includes(e.target.id))$('allowed').checked=false
+ $('review').checked=false;render()
+}
+$('editor').oninput=edit;$('lang').onchange=edit;$('review').onchange=render
+function download(name,data){
+ let a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}))
+ a.download='bounty-'+new Date().toISOString().replace(/[:.]/g,'-')+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+$('export').onclick=()=>{render();if(!$('export').disabled)download('.md',$('preview').textContent+'\n')}
+$('save').onclick=()=>{
+ const data=Object.fromEntries(fields.map(([k])=>[k,mask($(k).value)]))
+ download('.json',JSON.stringify({format:'bounty-1',lang:$('lang').value,data},null,2))
+ dirty=false;$('status').textContent='가림 처리된 JSON 다운로드를 요청했습니다. 평문 파일이므로 안전한 위치에 보관하세요.'
+}
+function load(data={},lang='ko'){
+ if(dirty&&!confirm('저장하지 않은 내용을 교체할까요?'))return
+ for(let [k] of fields)$(k).value=data[k]??(k==='stage'?'작성 중':'')
+ $('lang').value=lang;$('allowed').checked=$('review').checked=dirty=false
+ $('status').textContent='';render()
+}
+$('fresh').onclick=()=>load()
+$('demo').onclick=()=>load({program:'가상 연습 프로그램',policy:'https://example.invalid/policy',date:'2026-12-01',asset:'오프라인 문서 뷰어 1.0',scope:'합성 데이터로 만든 로컬 예시만 허용',title:'인쇄 미리보기에서 가림 처리한 이름이 표시됨',env:'가상 뷰어 1.0 · 샘플 문서',steps:'샘플 문서에서 이름 가림을 선택한다.\n인쇄 미리보기를 연다.',expected:'이름 대신 별표가 표시된다.',actual:'미리보기 첫 페이지에 가상 이름이 표시된다.',impact:'미리보기에서 이름을 볼 수 있다. 실제 인쇄 결과는 미확인.',evidence:'예시 화면 A · 2026-12-01 10:00 KST · 첫 페이지 상단\nsample@example.invalid',notes:'가상 자료로만 작성한 연습 사례'})
+$('openFile').onclick=()=>$('file').click()
+$('file').onchange=async()=>{
+ let f=$('file').files[0];$('file').value='';if(!f)return
+ try{
+ if(f.size>5000000)throw Error()
+ let {format,data,lang}=JSON.parse(await f.text())
+ if(format!=='bounty-1'||!['ko','en'].includes(lang)||fields.some(([k])=>typeof data[k]!=='string')||!groups[2][1][0][3].split('|').includes(data.stage))throw Error()
+ load(data,lang)
+ }catch{$('status').textContent='불러오기 실패 · Bounty Desk JSON 형식과 5MB 제한을 확인하세요.'}
+}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
+render()
+</script></html>
