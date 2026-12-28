@@ -3,13 +3,22 @@
 <title>Bounty Desk · 제보 관리</title>
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192b42;font:15px/1.55 system-ui,sans-serif}header{background:#132943;color:white}nav,main{max-width:1200px;margin:auto;padding:18px 4%}nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}b{font-size:21px;margin-right:auto}b span{color:#62dfc1}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #d6dee8;border-radius:9px;background:white;padding:10px 12px}button{cursor:pointer;font-weight:600;font-size:14px;color:#244462}button:hover{border-color:#178878}button:disabled{opacity:.45;cursor:default}.primary{background:#09685d;color:white;border-color:transparent}nav button{background:#203c59;color:white;border-color:#40607c}h1{font-size:27px;margin:12px 0 3px}p,small{color:#54677f;margin:4px 0 16px}section,aside{background:white;border:1px solid #e0e7f0;border-radius:16px;padding:22px;margin-bottom:16px}h2{font-size:18px;margin:0 0 14px}em{font:700 13px monospace;color:#087461;margin-right:9px}label{display:block;font-weight:600;font-size:14px;margin:12px 0 0}input:not([type=checkbox]),textarea,select{display:block;width:100%;margin-top:5px;font-weight:400}textarea{resize:vertical;min-height:85px}input:focus,textarea:focus{outline:2px solid #219784}article,.pair{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}aside{position:sticky;top:12px}progress{width:100%;accent-color:#09836e}pre{font:14px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fb;padding:15px;border-radius:10px;max-height:43vh;overflow:auto}#notice{color:#91460d;font-size:14px}#status{color:#09685d;font-size:14px}input[type=checkbox]{accent-color:#087461}#lang{width:auto;margin:0 0 0 auto}small{display:block;margin-top:10px} @media(max-width:800px){article,.pair{display:block}aside{position:static}section,aside{padding:16px}nav b{width:100%}nav button{font-size:12px;padding:8px}}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:12px 0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:8px;max-height:240px;overflow:auto}#cards button{text-align:left;white-space:pre-line;overflow-wrap:anywhere}button[aria-pressed=true]{background:#e6f8f4;border-color:#118273}#active{margin:12px 0 0;color:#087461}article>*{min-width:0}#status{overflow-wrap:anywhere} @media(max-width:650px){.filters{display:block}} </style>
-<header><nav><b><span>◈</span> Bounty Desk · v0.2</b><button id="fresh">새 제보</button><button id="demo">예시 보기</button><button id="openFile">불러오기</button><input type="file" hidden id="file" accept=".json"><button id="save">전체 저장 ↓</button></nav></header>
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:12px 0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:8px;max-height:240px;overflow:auto}#cards button{text-align:left;white-space:pre-line;overflow-wrap:anywhere}button[aria-pressed=true]{background:#e6f8f4;border-color:#118273}#active{margin:12px 0 0;color:#087461}article>*{min-width:0}#status{overflow-wrap:anywhere} @media(max-width:650px){.filters{display:block}} canvas{width:100%;touch-action:none;cursor:crosshair}#proofs,#hashStatus,#pictureStatus{overflow-wrap:anywhere;font-size:14px;margin:10px 0}hr{border:0;border-top:1px solid #d6dee8;margin:20px 0}input[type=file]{max-width:100%}</style>
+<header><nav><b><span>◈</span> Bounty Desk · v0.3</b><button id="fresh">새 제보</button><button id="demo">예시 보기</button><button id="openFile">불러오기</button><input type="file" hidden id="file" accept=".json"><button id="save">전체 저장 ↓</button></nav></header>
 <main><h1>버그바운티 제보 작성</h1><p>오프라인 작업 공간 · 자동 저장되지 않습니다. 창을 닫기 전에 JSON으로 저장하세요.</p>
 <div id="status" role="status"></div>
 <section><div class="row"><b id="metrics"></b><button id="remove">현재 제보 삭제</button></div>
 <div class="filters"><input id="search" placeholder="프로그램 · 제목 · 자산 · 접수 번호 검색" aria-label="검색"><select id="project" aria-label="프로그램 선택"></select><select id="filter" aria-label="상태 선택"></select></div>
-<div id="cards"></div><small id="active"></small></section><article><div id="editor"></div>
+<div id="cards"></div><small id="active"></small></section><article><div><div id="editor"></div>
+<section><h2>증거 파일 관리</h2>
+<p>파일당 최대 50MB · 원본과 파일명은 저장하지 않습니다. 아래 기록은 작업 JSON에만 포함됩니다.</p>
+<label>증거 별칭<input id="alias" placeholder="예시 화면 A"></label>
+<label>SHA-256 기록 추가<input type="file" id="hashFile"></label>
+<div id="hashStatus" role="status"></div><div id="proofs"></div>
+<hr><h2>이미지 가림</h2><p>PNG 또는 JPEG를 열고 가릴 영역을 드래그하세요. 검은 사각형으로 덮은 새 PNG를 저장합니다.</p>
+<input type="file" aria-label="가릴 이미지" id="picture" accept="image/png,image/jpeg">
+<canvas id="canvas" hidden></canvas><div id="pictureStatus" role="status"></div>
+<button id="png" disabled>가린 PNG 저장</button> <button id="clearImage">이미지 닫기</button></section></div>
 <aside><div class="row"><b>제출 전 검토</b><select id="lang" aria-label="보고서 언어"><option value="ko">한국어</option><option value="en">English</option></select></div>
 <progress id="bar"></progress><div id="missing"></div>
 <div id="notice"></div><pre id="preview"></pre>
@@ -79,13 +88,92 @@ function edit(e){
 $('editor').oninput=edit;$('lang').onchange=edit;$('review').onchange=render
 function download(name,data){
  let a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}))
+ a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/plain;charset=utf-8'}))
  a.download='bounty-'+new Date().toISOString().replace(/[:.]/g,'-')+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 $('export').onclick=()=>{render();if(!$('export').disabled)download('.md',$('preview').textContent+'\n')}
 const stages=groups[2][1][0][3].split('|')
 const blank=()=>Object.fromEntries(fields.map(([k])=>[k,k==='stage'?stages[0]:'']))
-const make=(data={})=>({id:crypto.randomUUID(),lang:'ko',data:{...blank(),...data}})
+function readProofs(list=[]){
+ if(!Array.isArray(list))throw Error()
+ return list.map(({alias,hash,size})=>{
+  if(typeof alias!=='string'||typeof hash!=='string'||!/^[a-f0-9]{64}$/.test(hash)||!Number.isSafeInteger(size)||size<0)throw Error()
+  return {alias:mask(alias),hash,size}
+ })
+}
+async function digest(file){
+ if(file.size>50000000)throw Error()
+ const bytes=await crypto.subtle.digest('SHA-256',await file.arrayBuffer())
+ return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')
+}
+function drawProofs(){
+ $('proofs').replaceChildren()
+ for(const proof of current.proofs){
+  const row=document.createElement('p'),label=document.createElement('label'),input=document.createElement('input'),remove=document.createElement('button')
+  row.textContent=proof.alias+' · '+proof.size+' B · SHA-256 '+proof.hash
+  label.textContent='대조할 파일 선택';input.type='file'
+  input.onchange=async()=>{
+   const f=input.files[0],owner=current
+   input.value='';if(!f)return
+   try{
+    const hash=await digest(f)
+    if(current===owner)$('hashStatus').textContent=proof.alias+(hash===proof.hash&&f.size===proof.size?' · 일치':' · 불일치')
+   }catch{if(current===owner)$('hashStatus').textContent='파일 확인 실패 · 50MB 제한'}
+  }
+  remove.textContent='기록 삭제'
+  remove.onclick=()=>{if(confirm('이 증거 기록을 삭제할까요?')){current.proofs=current.proofs.filter(x=>x!==proof);dirty=true;$('hashStatus').textContent='';drawProofs();$('review').checked=false;render()}}
+  label.append(input);row.append(label,remove);$('proofs').append(row)
+ }
+}
+$('hashFile').onchange=async()=>{
+ const f=$('hashFile').files[0],owner=current,alias=mask($('alias').value.trim())
+ $('hashFile').value='';if(!f)return
+ try{
+  const hash=await digest(f)
+  if(current!==owner)return
+  if(owner.proofs.some(x=>x.hash===hash)){$('hashStatus').textContent='같은 파일이 이미 등록되었습니다.';return}
+  owner.proofs.push({alias:alias||'증거 '+(owner.proofs.length+1),hash,size:f.size})
+  dirty=true;$('review').checked=false;$('alias').value='';$('hashStatus').textContent='기록 추가 완료';drawProofs();render()
+ }catch{if(current===owner)$('hashStatus').textContent='파일 읽기 실패 · 50MB 제한'}
+}
+const canvas=$('canvas')
+let sequence=0,start=null
+function clearPicture(){
+ sequence++;start=null;canvas.width=0;canvas.hidden=true;$('png').disabled=true
+ $('pictureStatus').textContent='';$('picture').value=''
+}
+$('clearImage').onclick=clearPicture
+$('picture').onchange=async()=>{
+ const f=$('picture').files[0];clearPicture();if(!f)return
+ const token=sequence
+ let bitmap
+ try{
+  if(!['image/png','image/jpeg'].includes(f.type)||f.size>50000000)throw Error()
+  bitmap=await createImageBitmap(f)
+  if(sequence!==token)return
+  if(bitmap.width*bitmap.height>16000000||Math.max(bitmap.width,bitmap.height)>8192)throw Error()
+  canvas.width=bitmap.width;canvas.height=bitmap.height
+  canvas.getContext('2d').drawImage(bitmap,0,0);canvas.hidden=false
+ }catch{if(sequence===token)$('pictureStatus').textContent='이미지 열기 실패 · 16MP, 한 변 8192px, 50MB 이하만 지원합니다.'}
+ finally{bitmap?.close()}
+}
+function point(e){
+ const r=canvas.getBoundingClientRect()
+ return [(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height]
+}
+canvas.onpointerdown=e=>{if(e.isPrimary){canvas.setPointerCapture(e.pointerId);start=point(e)}}
+canvas.onpointercancel=()=>{start=null}
+canvas.onpointerup=e=>{
+ if(!start||!e.isPrimary)return
+ const [x,y]=point(e),[a,b]=start;start=null
+ if(Math.abs(a-x)<1||Math.abs(b-y)<1)return
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#000'
+ ctx.fillRect(Math.floor(Math.min(x,a)),Math.floor(Math.min(y,b)),Math.ceil(Math.abs(x-a))+1,Math.ceil(Math.abs(y-b))+1)
+ $('png').disabled=false;$('review').checked=false;render()
+ $('pictureStatus').textContent='가림 적용 · 전환 전 PNG를 별도로 저장하세요.'
+}
+$('png').onclick=()=>canvas.toBlob(blob=>{if(blob)download('-redacted.png',blob)},'image/png')
+const make=(data={})=>({proofs:[],id:crypto.randomUUID(),lang:'ko',data:{...blank(),...data}})
 let cases=[make()],current=cases[0]
 function sync(){
  current.lang=$('lang').value
@@ -119,6 +207,7 @@ function dashboard(){
 }
 function show(c){
  current=c
+ clearPicture();$('alias').value=$('hashStatus').textContent='';drawProofs()
  for(const [k] of fields)$(k).value=c.data[k]
  $('lang').value=c.lang
  $('allowed').checked=$('review').checked=false
@@ -126,7 +215,7 @@ function show(c){
  dashboard();render()
 }
 function add(data){
- if(cases.length===1&&JSON.stringify(current.data)===JSON.stringify(blank()))cases=[]
+ if(cases.length===1&&!current.proofs.length&&JSON.stringify(current.data)===JSON.stringify(blank()))cases=[]
  let c=make(data);cases.push(c);dirty=true
  for(const k of ['search','project','filter'])$(k).value=''
  show(c)
@@ -148,10 +237,10 @@ function parse(raw){
  const list=root.format==='bounty-1'?[{...make(),lang:root.lang,data:root.data}]:root.format==='desk-2'?root.cases:null
  if(!Array.isArray(list)||!list.length)throw Error()
  const ids=new Set()
- return list.map(({id,lang,data})=>{
+ return list.map(({id,lang,data,proofs})=>{
   if(typeof id!=='string'||!/^[-a-f0-9]{36}$/.test(id)||ids.has(id)||!['ko','en'].includes(lang)||fields.some(([k])=>typeof data[k]!=='string')||!stages.includes(data.stage))throw Error()
   ids.add(id)
-  return {id,lang,data:clean(data)}
+  return {id,lang,data:clean(data),proofs:readProofs(proofs)}
  }).sort((a,b)=>Number(b.id===root.active)-Number(a.id===root.active))
 }
 $('save').onclick=()=>{
