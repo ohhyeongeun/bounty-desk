@@ -1,0 +1,22 @@
+{
+  "name": "bounty-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first single-file bug bounty report manager with SHA-256 evidence tracking, image redaction, and Markdown export",
+  "license": "Apache-2.0",
+  "author": "ohhyeongeun",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ohhyeongeun/bounty-desk.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "lint:html": "node scripts/validate-html.cjs",
+    "test:unit": "node --test tests/bounty-desk.test.cjs",
+    "test:legacy": "node test.cjs",
+    "test": "npm run test:unit && npm run test:legacy",
+    "check": "npm run lint:html && npm test"
+  }
+}

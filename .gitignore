@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+# Prevent accidental commits of exported reports, workspaces, or screenshots
+bounty-*.json
+bounty-*.md
+bounty-*-redacted.png
